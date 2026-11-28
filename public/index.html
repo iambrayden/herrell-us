@@ -76,7 +76,7 @@
         <header>
           <p class="case-kicker">Network build · Valor Node</p>
           <h3>St. Louis datacenter network redesign</h3>
-          <p class="case-sum">Colocation and dedicated-server clients shared one flat subnet and one gateway, with no isolation between customers. I designed the replacement: every client on their own VLAN and subnet, a rebuilt routing edge for AS33755, and a migration plan that moved clients over one at a time without dropping BGP.</p>
+          <p class="case-sum">To support Valor Node’s growth, I redesigned the St. Louis network: every colocation and dedicated-server client on their own VLAN and subnet with a dedicated gateway, a rebuilt routing edge for AS33755, and a migration plan that moved clients over one at a time without dropping BGP.</p>
         </header>
         <ul class="case-points">
           <li><strong>Segmentation.</strong> Per-client VLANs and /29 allocations with dedicated gateways, carried across Juniper EX4550 distribution and Arista 7050SX / 7048T switching.</li>
