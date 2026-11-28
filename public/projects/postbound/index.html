@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Postbound — Brayden Herrell</title>
-  <meta name="description" content="A managed SMTP relay for support teams sending tickets, replies, and invoices.">
+  <meta name="description" content="A managed SMTP relay service for support teams sending tickets, replies, and invoices.">
   <meta property="og:title" content="Postbound — Brayden Herrell">
-  <meta property="og:description" content="A managed SMTP relay for support teams sending tickets, replies, and invoices.">
+  <meta property="og:description" content="A managed SMTP relay service for support teams sending tickets, replies, and invoices.">
   <meta name="theme-color" content="#0B1220">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,18 +35,18 @@
     <header class="detail-head">
       <p class="eyebrow">Infrastructure &amp; networking</p>
       <h1>Postbound</h1>
-      <p class="lede">A managed SMTP relay for support teams sending tickets, replies, and invoices.</p>
+      <p class="lede">A managed SMTP relay service for support teams sending tickets, replies, and invoices.</p>
       <div class="detail-meta">
         <ul class="tags"><li>SMTP</li><li>DKIM / SPF / DMARC</li><li>Node.js</li><li>SQLite</li></ul>
-        <div class="detail-links"><span class="note">Source code is private</span></div>
+        <div class="detail-links"><a class="btn primary" href="https://postbound.net">Visit postbound.net ↗</a> <span class="note">Source code is private</span></div>
       </div>
     </header>
 
 
       <section class="detail-block" aria-labelledby="about">
         <h2 id="about">About</h2>
-        <p>Postbound gives a team its own outbound mail service with the deliverability pieces handled: DKIM keys are generated per domain, the dashboard walks you through SPF, DKIM, and DMARC records, and it checks DNS until the domain verifies.</p>
-        <p>It runs on a single Debian or Ubuntu server with an installer, stores everything in SQLite, and can optionally hand mail off to SendGrid, Amazon SES, or another upstream relay.</p>
+        <p>Postbound is a hosted email sending service at postbound.net. Teams sign up, add their domain, and send through Postbound&#x27;s SMTP relay or HTTP API without running a mail server of their own.</p>
+        <p>The deliverability pieces are handled for them: DKIM keys are generated for each domain, the dashboard walks through the SPF, DKIM, and DMARC records, and it checks DNS until the domain verifies.</p>
       </section>
 
       <section class="detail-block" aria-labelledby="features">

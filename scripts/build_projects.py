@@ -39,10 +39,10 @@ PROJECTS = [
     ),
     dict(
         slug="postbound", title="Postbound", group=GROUPS[0],
-        summary="A managed SMTP relay for support teams sending tickets, replies, and invoices.",
+        summary="A managed SMTP relay service for support teams sending tickets, replies, and invoices.",
         about=[
-            "Postbound gives a team its own outbound mail service with the deliverability pieces handled: DKIM keys are generated per domain, the dashboard walks you through SPF, DKIM, and DMARC records, and it checks DNS until the domain verifies.",
-            "It runs on a single Debian or Ubuntu server with an installer, stores everything in SQLite, and can optionally hand mail off to SendGrid, Amazon SES, or another upstream relay.",
+            "Postbound is a hosted email sending service at postbound.net. Teams sign up, add their domain, and send through Postbound's SMTP relay or HTTP API without running a mail server of their own.",
+            "The deliverability pieces are handled for them: DKIM keys are generated for each domain, the dashboard walks through the SPF, DKIM, and DMARC records, and it checks DNS until the domain verifies.",
         ],
         features=[
             ("SMTP and HTTP", "SMTP on port 587 with STARTTLS and user logins, plus an HTTP send API with API keys."),
@@ -53,7 +53,7 @@ PROJECTS = [
             ("Dashboard", "A dark-mode web UI with live stats and charts."),
         ],
         tech=["SMTP", "DKIM / SPF / DMARC", "Node.js", "SQLite"],
-        repo=None,
+        repo=None, site="postbound.net", url="https://postbound.net",
     ),
     dict(
         slug="waymail-security", title="WayMail Security", group=GROUPS[0],
@@ -407,9 +407,11 @@ def project_page(i, p):
     next_p = PROJECTS[i + 1] if i + 1 < len(PROJECTS) else None
 
     links = []
+    if p.get("url"):
+        links.append(f'<a class="btn primary" href="{e(p["url"])}">Visit {e(p["site"])} ↗</a>')
     if p.get("repo"):
         links.append(f'<a class="btn primary" href="{e(p["repo"])}">View source on GitHub ↗</a>')
-    if p.get("site"):
+    if p.get("site") and not p.get("url"):
         links.append(f'<span class="note">Live at {e(p["site"])}</span>')
     if not p.get("repo"):
         links.append('<span class="note">Source code is private</span>')
