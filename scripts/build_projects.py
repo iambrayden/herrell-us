@@ -56,6 +56,25 @@ PROJECTS = [
         repo=None, site="postbound.net", url="https://postbound.net",
     ),
     dict(
+        slug="replikeep", title="RepliKeep", group=GROUPS[0],
+        summary="Multi-tenant backup and bare-metal recovery for servers, workstations, databases, VMs, Microsoft 365, and Google Workspace.",
+        about=[
+            "RepliKeep backs everything up into encrypted, deduplicated, immutable S3 storage, with features switched on or off per tenant. It has three parts: a backup engine that runs on Linux, Windows, and macOS; an operator console with a customer portal; and a bootable recovery ISO that restores a machine onto bare metal from S3, USB, or NFS, even offline.",
+            "It's in early development. The backup engine, bare-metal Linux backup and restore, S3 storage, the recovery ISO, and the multi-tenant console work and are tested; agents, Windows imaging, the Microsoft 365 and Google Workspace connectors, and VM integrations are next.",
+        ],
+        features=[
+            ("Deduplication", "Content-defined chunking, so an edit to a large file or disk image only uploads the changed chunks."),
+            ("Encryption", "Each tenant gets its own key. Data is AES-256-GCM encrypted and compressed, and the storage provider learns nothing about the content."),
+            ("Immutable storage", "Any S3-compatible provider, with optional Object Lock to protect backups against ransomware."),
+            ("Bare-metal recovery", "Captures partition tables, boot code, and every partition, then rebuilds the disk with the original UUIDs and labels so the system boots unchanged."),
+            ("Verification", "Downloads, decrypts, and hash-checks every chunk. A failed database dump never produces a snapshot."),
+            ("Multi-tenant console", "Tenants, plans, per-tenant features and limits, an audit log, self-updates, and a customer portal for browsing and downloading backups."),
+        ],
+        tech=["Go", "S3", "AES-256-GCM", "Linux", "Bare-metal recovery"],
+        repo=None, site="replikeep.com", url="https://replikeep.com",
+        shots=[("console.jpg", "Workloads in the console")],
+    ),
+    dict(
         slug="waymail-security", title="WayMail Security", group=GROUPS[0],
         summary="A white-label client console for a Proxmox Mail Gateway.",
         about=[

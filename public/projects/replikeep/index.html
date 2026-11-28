@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepliKeep — Brayden Herrell</title>
+  <meta name="description" content="Multi-tenant backup and bare-metal recovery for servers, workstations, databases, VMs, Microsoft 365, and Google Workspace.">
+  <meta property="og:title" content="RepliKeep — Brayden Herrell">
+  <meta property="og:description" content="Multi-tenant backup and bare-metal recovery for servers, workstations, databases, VMs, Microsoft 365, and Google Workspace.">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top wrap">
+    <a class="mark" href="/">Brayden Herrell</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/#networks">Networks</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/#certifications">Certifications</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap detail">
+    <p class="crumb"><a href="/projects/">← All projects</a></p>
+    <header class="detail-head">
+      <p class="eyebrow">Infrastructure &amp; networking</p>
+      <h1>RepliKeep</h1>
+      <p class="lede">Multi-tenant backup and bare-metal recovery for servers, workstations, databases, VMs, Microsoft 365, and Google Workspace.</p>
+      <div class="detail-meta">
+        <ul class="tags"><li>Go</li><li>S3</li><li>AES-256-GCM</li><li>Linux</li><li>Bare-metal recovery</li></ul>
+        <div class="detail-links"><a class="btn primary" href="https://replikeep.com">Visit replikeep.com ↗</a> <span class="note">Source code is private</span></div>
+      </div>
+    </header>
+
+      <div class="gallery">
+        <figure class="shot lead">
+          <img src="console.jpg" alt="RepliKeep: Workloads in the console" loading="eager">
+          <figcaption>Workloads in the console</figcaption>
+        </figure>
+      </div>
+
+      <section class="detail-block" aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <p>RepliKeep backs everything up into encrypted, deduplicated, immutable S3 storage, with features switched on or off per tenant. It has three parts: a backup engine that runs on Linux, Windows, and macOS; an operator console with a customer portal; and a bootable recovery ISO that restores a machine onto bare metal from S3, USB, or NFS, even offline.</p>
+        <p>It&#x27;s in early development. The backup engine, bare-metal Linux backup and restore, S3 storage, the recovery ISO, and the multi-tenant console work and are tested; agents, Windows imaging, the Microsoft 365 and Google Workspace connectors, and VM integrations are next.</p>
+      </section>
+
+      <section class="detail-block" aria-labelledby="features">
+        <h2 id="features">What it does</h2>
+        <ul class="features">
+          <li><strong>Deduplication.</strong> Content-defined chunking, so an edit to a large file or disk image only uploads the changed chunks.</li>
+          <li><strong>Encryption.</strong> Each tenant gets its own key. Data is AES-256-GCM encrypted and compressed, and the storage provider learns nothing about the content.</li>
+          <li><strong>Immutable storage.</strong> Any S3-compatible provider, with optional Object Lock to protect backups against ransomware.</li>
+          <li><strong>Bare-metal recovery.</strong> Captures partition tables, boot code, and every partition, then rebuilds the disk with the original UUIDs and labels so the system boots unchanged.</li>
+          <li><strong>Verification.</strong> Downloads, decrypts, and hash-checks every chunk. A failed database dump never produces a snapshot.</li>
+          <li><strong>Multi-tenant console.</strong> Tenants, plans, per-tenant features and limits, an audit log, self-updates, and a customer portal for browsing and downloading backups.</li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="More projects">
+        <a class="prev" href="/projects/postbound/"><span>Previous</span>Postbound</a>
+        <a class="next" href="/projects/waymail-security/"><span>Next</span>WayMail Security</a>
+      </nav>
+  </main>
+
+  <footer class="foot wrap">
+    <span>© <span id="year">2026</span> Brayden Herrell</span>
+    <span>St. Louis, MO</span>
+  </footer>
+
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>
